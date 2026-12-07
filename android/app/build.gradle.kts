@@ -33,11 +33,19 @@ android {
 }
 
 dependencies {
-    implementation(libs.activity.ktx)
-    implementation(libs.appcompat)
-    implementation(libs.constraintlayout)
-    implementation(libs.material)
-    testImplementation(libs.junit)
-    androidTestImplementation(libs.espresso.core)
-    androidTestImplementation(libs.ext.junit)
+
+        implementation(libs.appcompat)
+        implementation(libs.constraintlayout)
+        implementation(libs.material)
+        testImplementation(libs.junit)
+        androidTestImplementation(libs.espresso.core)
+        androidTestImplementation(libs.ext.junit)
+
+        implementation("androidx.recyclerview:recyclerview:1.4.0")
+        implementation("androidx.lifecycle:lifecycle-viewmodel:2.11.0")
+        implementation("androidx.lifecycle:lifecycle-livedata:2.11.0")
+        implementation("com.squareup.retrofit2:retrofit:2.11.0")
+        implementation("com.squareup.retrofit2:converter-gson:2.11.0")
+        implementation("com.google.code.gson:gson:2.11.0")
+
 }
