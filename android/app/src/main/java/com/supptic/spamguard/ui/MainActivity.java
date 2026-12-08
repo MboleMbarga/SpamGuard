@@ -2,6 +2,7 @@ package com.supptic.spamguard.ui;
 
 import android.content.ClipData;
 import android.content.ClipboardManager;
+import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.view.View;
@@ -43,9 +44,15 @@ public class MainActivity extends AppCompatActivity {
         progress = findViewById(R.id.progress);
         cardResultat = findViewById(R.id.cardResultat);
 
-        // Menu de la barre (entrées ajoutées aux étapes 5 et 6)
+        // Menu de la barre (étape 6 - Étudiant B uniquement)
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
-        toolbar.setOnMenuItemClickListener(item -> false);
+        toolbar.setOnMenuItemClickListener(item -> {
+            if (item.getItemId() == R.id.action_modele) {
+                startActivity(new Intent(this, ModeleActivity.class));
+                return true;
+            }
+            return false;
+        });
 
         // Bouton Coller
         findViewById(R.id.btnColler).setOnClickListener(v -> collerDepuisPressePapiers());
@@ -72,7 +79,8 @@ public class MainActivity extends AppCompatActivity {
                 case ERREUR:
                     progress.setVisibility(View.GONE);
                     btnAnalyser.setEnabled(true);
-                    Snackbar.make(findViewById(R.id.racine), resultat.message, Snackbar.LENGTH_LONG)
+                    Snackbar.make(findViewById(R.id.racine), resultat.message,
+                                    Snackbar.LENGTH_LONG)
                             .setAction(R.string.reessayer, v -> lancerAnalyse())
                             .show();
                     break;
@@ -113,6 +121,7 @@ public class MainActivity extends AppCompatActivity {
         TextView tvVerdict = findViewById(R.id.tvVerdict);
         tvVerdict.setText(spam ? R.string.verdict_spam : R.string.verdict_fiable);
         tvVerdict.setTextColor(couleur);
+
         ((TextView) findViewById(R.id.tvConfiance))
                 .setText(getString(R.string.confiance_format, r.getConfiance()));
         ((TextView) findViewById(R.id.tvConseil))
@@ -124,7 +133,7 @@ public class MainActivity extends AppCompatActivity {
         barre.setProgressCompat(0, false);
         barre.setProgressCompat(r.getConfiance(), true);
 
-        // Apparition : fondu + glissement, puis défilement jusqu'à la carte
+        // Apparition: fondu + glissement, puis défilement jusqu'à la carte
         cardResultat.setVisibility(View.VISIBLE);
         cardResultat.setAlpha(0f);
         cardResultat.setTranslationY(48f);
