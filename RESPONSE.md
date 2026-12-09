@@ -1,3 +1,4 @@
+ETUDIANT A: MBOLE MBARGA SYLVIE IR
 partie A
 1.Sur votre téléphone et sur le PC, ouvrez https://spamguard.sikapal.org/api/sante. Notez la
 réponse.
