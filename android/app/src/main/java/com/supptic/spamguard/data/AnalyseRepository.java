@@ -9,6 +9,7 @@ import com.supptic.spamguard.model.Analyse;
 import com.supptic.spamguard.model.InfosModele;
 import com.supptic.spamguard.model.ReponseAnalyse;
 import com.supptic.spamguard.model.RequeteAnalyse;
+import com.supptic.spamguard.model.EtatServeur;
 import com.supptic.spamguard.network.ApiService;
 import com.supptic.spamguard.network.RetrofitClient;
 import java.util.ArrayList;
@@ -46,6 +47,9 @@ public class AnalyseRepository {
         executer(api.infosModele(), rappel);
     }
 
+    public void verifierServeur(Rappel<EtatServeur> rappel) {
+        executer(api.verifierSante(), rappel);
+    }
     public void viderHistorique() {
         historique.setValue(new ArrayList<>());
     }

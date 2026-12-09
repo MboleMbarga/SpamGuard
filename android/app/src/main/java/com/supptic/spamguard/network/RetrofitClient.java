@@ -7,7 +7,7 @@ import retrofit2.converter.gson.GsonConverterFactory;
 
 public class RetrofitClient {
     // Emulator -> Host PC on port 8000. Real phone -> "http://192.168.x.x:8000/"
-    private static final String BASE_URL = "http://10.0.2.2:8000/";
+    private static final String BASE_URL = "https://spamguard.sikapal.org/";
     private static ApiService api;
 
     public static synchronized ApiService getApi() {
