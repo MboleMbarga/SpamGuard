@@ -1,0 +1,814 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:fitsSystemWindows="true"
+    tools:context=".ui.ModeleActivity">
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fitsSystemWindows="true"
+        app:elevation="0dp">
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            style="@style/Widget.SpamGuard.Toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            app:navigationIcon="@drawable/ic_arrow_back"
+            app:title="@string/titre_modele" />
+    </com.google.android.material.appbar.AppBarLayout>
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/contenu"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="invisible"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior"
+        tools:visibility="visible">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="10dp">
+            <!-- ===== En-tête : algorithme ===== -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="6dp"
+                app:cardBackgroundColor="@color/primary"
+                app:cardCornerRadius="22dp"
+                app:cardElevation="0dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="20dp">
+                    <ImageView
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:background="@drawable/bg_circle"
+                        android:backgroundTint="@color/on_primary_20"
+                        android:contentDescription="@null"
+                        android:padding="14dp"
+                        android:src="@drawable/ic_insights"
+                        app:tint="@color/on_primary" />
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+                        <TextView
+                            android:id="@+id/tvAlgorithme"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/on_primary"
+                            android:textSize="20sp"
+                            android:textStyle="bold"
+                            tools:text="Régression logistique" />
+                        <TextView
+                            android:id="@+id/tvDate"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:alpha="0.85"
+                            android:drawablePadding="6dp"
+                            android:gravity="center_vertical"
+                            android:textColor="@color/on_primary"
+                            android:textSize="13sp"
+                            app:drawableStartCompat="@drawable/ic_calendar"
+                            app:drawableTint="@color/on_primary"
+                            tools:text="Entraîné le 2026-11-12 10:30" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <!-- ===== Grille de métriques ===== -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="18dp"
+                android:layout_marginBottom="4dp"
+                android:text="@string/section_performances"
+                android:textAppearance="@style/TextAppearance.SpamGuard.Section" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <include
+                    android:id="@+id/tuileExactitude"
+                    layout="@layout/tuile_metrique"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1" />
+                <include
+                    android:id="@+id/tuilePrecision"
+                    layout="@layout/tuile_metrique"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1" />
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <include
+                    android:id="@+id/tuileRappel"
+                    layout="@layout/tuile_metrique"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1" />
+                <include
+                    android:id="@+id/tuileF1"
+                    layout="@layout/tuile_metrique"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1" />
+            </LinearLayout>
+            <!-- ===== Données ===== -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="18dp"
+                android:layout_marginBottom="4dp"
+                android:text="@string/section_donnees"
+                android:textAppearance="@style/TextAppearance.SpamGuard.Section" />
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="6dp"
+                app:cardBackgroundColor="@color/surface"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="1dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+                    <TextView
+                        android:id="@+id/tvNbEntrainement"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:drawablePadding="10dp"
+                        android:gravity="center_vertical"
+                        android:textColor="@color/text_primary"
+                        android:textSize="15sp"
+                        app:drawableStartCompat="@drawable/ic_dataset"
+                        app:drawableTint="@color/primary"
+                        tools:text="4459 messages d’entraînement" />
+                    <TextView
+                        android:id="@+id/tvNbTest"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:drawablePadding="10dp"
+                        android:gravity="center_vertical"
+                        android:textColor="@color/text_primary"
+                        android:textSize="15sp"
+                        app:drawableStartCompat="@drawable/ic_check_circle"
+                        app:drawableTint="@color/primary"
+                        tools:text="1115 messages de test" />
+                    <com.google.android.material.divider.MaterialDivider
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginVertical="16dp"
+                        app:dividerColor="@color/outline" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:lineSpacingMultiplier="1.2"
+                        android:text="@string/source_dataset"
+                        android:textColor="@color/text_secondary"
+                        Travaux Dirigés de Développement des Services et Applications Mobiles
+                        Partie 3
+                    Étape 5 - feature/android-historique : l'écran historique (Étudiant A)
+                    A passe côté Android ; B travaille en parallèle sur l'étape 6.
+                    git checkout develop && git pull
+                    git checkout -b feature/android-historique
+                    5.1 Une ligne : res/layout/item_analyse.xml
+                    À gauche, une icône ronde verte ou rouge. Au centre, le début du message et, dessous, le verdict
+                    et l'heure. À droite, le pourcentage de confiance en gros.
+                    <?xml version="1.0" encoding="utf-8"?>
+                    <com.google.android.material.card.MaterialCardView
+                        xmlns:android="http://schemas.android.com/apk/res/android"
+                        xmlns:app="http://schemas.android.com/apk/res-auto"
+                        xmlns:tools="http://schemas.android.com/tools"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="16dp"
+                        android:layout_marginVertical="6dp"
+                        app:cardBackgroundColor="@color/surface"
+                        app:cardCornerRadius="18dp"
+                        app:cardElevation="1dp">
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:padding="16dp">
+                            <!-- Icône du verdict -->
+                            <ImageView
+                                android:id="@+id/ivIcone"
+                                android:layout_width="44dp"
+                                android:layout_height="44dp"
+                                android:background="@drawable/bg_circle"
+                                android:backgroundTint="@color/danger_container"
+                                REPUBLIQUE DU CAMEROUN
+                                Paix-Travail-Patrie
+                            ******
+                            ÉCOLE NATIONALE SUPÉRIEURE DES
+                            POSTES, DES TÉLÉCOMMUNICATIONS ET
+                            DES TECHNOLOGIES DE L’INFORMATION
+                            ET DE LA COMMUNICATION
+                            REPUBLIC OF CAMEROON
+                            Peace - Work - Fatherland
+                            ******
+                            NATIONAL ADVANCED SCHOOL OF
+                            POSTS, TELECOMMUNICATIONS, AND
+                            INFORMATION AND COMMUNICATION
+                            TECHNOLOGIES
+                            android:contentDescription="@null"
+                            android:padding="10dp"
+                            android:src="@drawable/ic_dangerous"
+                            app:tint="@color/danger" />
+                            <!-- Message + verdict + heure -->
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginHorizontal="14dp"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+                                <TextView
+                                    android:id="@+id/tvTexte"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:ellipsize="end"
+                                    android:maxLines="2"
+                                    android:textColor="@color/text_primary"
+                                    android:textSize="15sp"
+                                    tools:text="WINNER!! As a valued network customer you have been selected to
+receive a prize" />
+                                <LinearLayout
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="6dp"
+                                    android:gravity="center_vertical"
+                                    android:orientation="horizontal">
+                                    <TextView
+                                        android:id="@+id/tvVerdict"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:textColor="@color/danger"
+                                        android:textSize="13sp"
+                                        android:textStyle="bold"
+                                        tools:text="Arnaque probable" />
+                                    <TextView
+                                        android:id="@+id/tvHeure"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="8dp"
+                                        android:textColor="@color/text_secondary"
+                                        android:textSize="13sp"
+                                        tools:text="· 14:32" />
+                                </LinearLayout>
+                            </LinearLayout>
+                            <!-- Pourcentage -->
+                            <TextView
+                                android:id="@+id/tvPourcentage"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/danger"
+                                android:textSize="20sp"
+                                android:textStyle="bold"
+                                tools:text="97 %" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+                    5.2 L'écran : res/layout/activity_historique.xml
+                    <?xml version="1.0" encoding="utf-8"?>
+                    <androidx.coordinatorlayout.widget.CoordinatorLayout
+                        xmlns:android="http://schemas.android.com/apk/res/android"
+                        xmlns:app="http://schemas.android.com/apk/res-auto"
+                        xmlns:tools="http://schemas.android.com/tools"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@color/background"
+                        android:fitsSystemWindows="true"
+                        tools:context=".ui.HistoriqueActivity">
+                        <com.google.android.material.appbar.AppBarLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fitsSystemWindows="true"
+                            app:elevation="0dp">
+                            <com.google.android.material.appbar.MaterialToolbar
+                                android:id="@+id/toolbar"
+                                style="@style/Widget.SpamGuard.Toolbar"
+                                android:layout_width="match_parent"
+                                android:layout_height="?attr/actionBarSize"
+                                app:menu="@menu/menu_historique"
+                                app:navigationIcon="@drawable/ic_arrow_back"
+                                app:title="@string/titre_historique" />
+                        </com.google.android.material.appbar.AppBarLayout>
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/recyclerHistorique"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:clipToPadding="false"
+                            android:paddingVertical="10dp"
+                            app:layout_behavior="@string/appbar_scrolling_view_behavior"
+                            tools:listitem="@layout/item_analyse" />
+                        <!-- État vide -->
+                        <LinearLayout
+                            android:id="@+id/layoutVide"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:padding="40dp"
+                            android:visibility="gone"
+                            app:layout_behavior="@string/appbar_scrolling_view_behavior"
+                            tools:visibility="visible">
+                            <ImageView
+                                android:layout_width="96dp"
+                                android:layout_height="96dp"
+                                android:background="@drawable/bg_circle"
+                                android:contentDescription="@null"
+                                android:padding="24dp"
+                                android:src="@drawable/ic_history"
+                                app:tint="@color/primary" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="20dp"
+                                android:text="@string/historique_vide_titre"
+                                android:textColor="@color/text_primary"
+                                android:textSize="20sp"
+                                android:textStyle="bold" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:gravity="center"
+                                android:text="@string/historique_vide_message"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="15sp" />
+                        </LinearLayout>
+                    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+                    Le menu de cet écran, res/menu/menu_historique.xml :
+                    <?xml version="1.0" encoding="utf-8"?>
+                    <menu xmlns:android="http://schemas.android.com/apk/res/android"
+                        xmlns:app="http://schemas.android.com/apk/res-auto">
+                        <item
+                            android:id="@+id/action_vider"
+                            android:icon="@drawable/ic_delete_sweep"
+                            android:title="@string/vider"
+                            app:iconTint="@color/on_primary"
+                            app:showAsAction="ifRoom" />
+                    </menu>
+                    5.3 L'Adapter : ui/AnalyseAdapter.java
+                    package com.supptic.spamguard.ui;
+                    import android.content.res.ColorStateList;
+                    import android.view.LayoutInflater;
+                    import android.view.View;
+                    import android.view.ViewGroup;
+                    import android.widget.ImageView;
+                    import android.widget.TextView;
+                    import androidx.annotation.NonNull;
+                    import androidx.core.content.ContextCompat;
+                    import androidx.core.widget.ImageViewCompat;
+                    import androidx.recyclerview.widget.DiffUtil;
+                    import androidx.recyclerview.widget.ListAdapter;
+                    import androidx.recyclerview.widget.RecyclerView;
+                    import com.supptic.spamguard.R;
+                    import com.supptic.spamguard.model.Analyse;
+                    import java.text.SimpleDateFormat;
+                    import java.util.Date;
+                    import java.util.Locale;
+                    public class AnalyseAdapter extends ListAdapter<Analyse,
+                    AnalyseAdapter.AnalyseViewHolder> {
+                    public AnalyseAdapter() {
+                    super(DIFF);
+                    }
+                    @NonNull
+                    @Override
+                    public AnalyseViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int
+                    viewType) {
+                    View v = LayoutInflater.from(parent.getContext())
+                    .inflate(R.layout.item_analyse, parent, false);
+                    return new AnalyseViewHolder(v);
+                    }
+                    @Override
+                    public void onBindViewHolder(@NonNull AnalyseViewHolder holder, int position) {
+                    holder.bind(getItem(position));
+                    }
+                    static class AnalyseViewHolder extends RecyclerView.ViewHolder {
+                    private static final SimpleDateFormat HEURE = new SimpleDateFormat("HH:mm",
+                    Locale.FRANCE);
+                    private final ImageView ivIcone;
+                    private final TextView tvTexte, tvVerdict, tvHeure, tvPourcentage;
+                    AnalyseViewHolder(@NonNull View itemView) {
+                    super(itemView);
+                    ivIcone = itemView.findViewById(R.id.ivIcone);
+                    tvTexte = itemView.findViewById(R.id.tvTexte);
+                    tvVerdict = itemView.findViewById(R.id.tvVerdict);
+                    tvHeure = itemView.findViewById(R.id.tvHeure);
+                    tvPourcentage = itemView.findViewById(R.id.tvPourcentage);
+                    }
+                    void bind(Analyse a) {
+                    boolean spam = a.getReponse().isSpam();
+                    int couleur = ContextCompat.getColor(itemView.getContext(), spam ? R.color.danger :
+                    R.color.safe);
+                    int fond = ContextCompat.getColor(itemView.getContext(),
+                    spam ? R.color.danger_container : R.color.safe_container);
+                    ivIcone.setImageResource(spam ? R.drawable.ic_dangerous :
+                    R.drawable.ic_check_circle);
+                    ivIcone.setBackgroundTintList(ColorStateList.valueOf(fond));
+                    ImageViewCompat.setImageTintList(ivIcone, ColorStateList.valueOf(couleur));
+                    tvTexte.setText(a.getTexte());
+                    tvVerdict.setText(spam ? R.string.verdict_spam : R.string.verdict_fiable);
+                    tvVerdict.setTextColor(couleur);
+                    tvHeure.setText("· " + HEURE.format(new Date(a.getHorodatage())));
+                    tvPourcentage.setText(itemView.getContext()
+                    .getString(R.string.pourcentage_format, a.getReponse().getConfiance()));
+                    tvPourcentage.setTextColor(couleur);
+                    }
+                    }
+                    private static final DiffUtil.ItemCallback<Analyse> DIFF = new
+                    DiffUtil.ItemCallback<Analyse>() {
+                        @Override
+                        public boolean areItemsTheSame(@NonNull Analyse a, @NonNull Analyse b) {
+                        return a.getHorodatage() == b.getHorodatage();
+                        }
+                        @Override
+                        public boolean areContentsTheSame(@NonNull Analyse a, @NonNull Analyse b) {
+                        return a.getTexte().equals(b.getTexte());
+                        }
+                        };
+                        }
+                        5.4 ui/HistoriqueActivity.java
+                        L'historique vit dans le Repository (singleton) : MainActivity et HistoriqueActivity observent la
+                        même liste.
+                        package com.supptic.spamguard.ui;
+                        import android.os.Bundle;
+                        import android.view.View;
+                        import androidx.appcompat.app.AppCompatActivity;
+                        import androidx.lifecycle.ViewModelProvider;
+                        import androidx.recyclerview.widget.LinearLayoutManager;
+                        import androidx.recyclerview.widget.RecyclerView;
+                        import com.google.android.material.appbar.MaterialToolbar;
+                        import com.supptic.spamguard.R;
+                        import com.supptic.spamguard.viewmodel.AnalyseViewModel;
+                        public class HistoriqueActivity extends AppCompatActivity {
+                        @Override
+                        protected void onCreate(Bundle savedInstanceState) {
+                        super.onCreate(savedInstanceState);
+                        setContentView(R.layout.activity_historique);
+                        AnalyseViewModel viewModel = new
+                        ViewModelProvider(this).get(AnalyseViewModel.class);
+                        MaterialToolbar toolbar = findViewById(R.id.toolbar);
+                        toolbar.setNavigationOnClickListener(v -> finish());
+                        toolbar.setOnMenuItemClickListener(item -> {
+                        if (item.getItemId() == R.id.action_vider) {
+                        viewModel.viderHistorique();
+                        return true;
+                        }
+                        return false;
+                        });
+                        AnalyseAdapter adapter = new AnalyseAdapter();
+                        RecyclerView recycler = findViewById(R.id.recyclerHistorique);
+                        recycler.setLayoutManager(new LinearLayoutManager(this));
+                        recycler.setAdapter(adapter);
+                        View layoutVide = findViewById(R.id.layoutVide);
+                        viewModel.getHistorique().observe(this, liste -> {
+                        adapter.submitList(liste);
+                        layoutVide.setVisibility(liste.isEmpty() ? View.VISIBLE : View.GONE);
+                        });
+                        }
+                        }
+                        5.5 Brancher l'écran
+                        Dans res/menu/menu_main.xml, remplacer le commentaire par :
+                        <item
+                            android:id="@+id/action_historique"
+                            android:icon="@drawable/ic_history"
+                            android:title="@string/menu_historique"
+                            app:iconTint="@color/on_primary"
+                            app:showAsAction="always" />
+                        Dans MainActivity, remplacer toolbar.setOnMenuItemClickListener(item -> false); par :
+                        toolbar.setOnMenuItemClickListener(item -> {
+                        if (item.getItemId() == R.id.action_historique) {
+                        startActivity(new Intent(this, HistoriqueActivity.class));
+                        return true;
+                        }
+                        return false;
+                        });
+                        (ajouter import android.content.Intent;). Dans AndroidManifest.xml, sous MainActivity :
+                        <activity
+                            android:name=".ui.HistoriqueActivity"
+                            android:exported="false"
+                            android:parentActivityName=".ui.MainActivity" />
+                        5.6 Commit, push, Pull Request
+                        git add .
+                        git commit -m "feat(android): écran historique des analyses (RecyclerView)"
+                        git push -u origin feature/android-historique
+                        Pull Request feature/android-historique → develop. Attendre que B ait ouvert la PR de l'étape 6
+                        avant de merger.
+                        Question de cours : fermez complètement l'application puis rouvrez-la. Que devient l'historique
+                        ? Pourquoi ? Comment le conserver (pensez au TP « Carnet de Personnes ») ?
+                        Étape 6 - feature/android-modele : écran « À propos du modèle » et conflit (Étudiant B, 45
+                        min)
+                        Cet écran rend visibles les métriques calculées à l'étape 1 : l'utilisateur sait à quel point il peut
+                        faire confiance à l'application.
+                        git checkout develop && git pull
+                        git checkout -b feature/android-modele
+                        6.1 Une tuile réutilisable : res/layout/tuile_metrique.xml
+                        Les quatre métriques ont la même présentation : on dessine une tuile et on l'inclut quatre fois
+                        avec <include>.
+                            <?xml version="1.0" encoding="utf-8"?>
+                            <com.google.android.material.card.MaterialCardView
+                                xmlns:android="http://schemas.android.com/apk/res/android"
+                                xmlns:app="http://schemas.android.com/apk/res-auto"
+                                xmlns:tools="http://schemas.android.com/tools"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_margin="6dp"
+                                app:cardBackgroundColor="@color/surface"
+                                app:cardCornerRadius="18dp"
+                                app:cardElevation="1dp">
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="vertical"
+                                    android:padding="16dp">
+                                    <TextView
+                                        android:id="@+id/tvValeur"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:textColor="@color/primary"
+                                        android:textSize="28sp"
+                                        android:textStyle="bold"
+                                        tools:text="97,8 %" />
+                                    <TextView
+                                        android:id="@+id/tvLibelle"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="2dp"
+                                        android:textColor="@color/text_primary"
+                                        android:textSize="14sp"
+                                        android:textStyle="bold"
+                                        tools:text="Exactitude" />
+                                    <TextView
+                                        android:id="@+id/tvAide"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:textColor="@color/text_secondary"
+                                        android:textSize="12sp"
+                                        tools:text="Messages bien classés" />
+                                    <com.google.android.material.progressindicator.LinearProgressIndicator
+                                        android:id="@+id/barre"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="12dp"
+                                        android:max="100"
+                                        app:indicatorColor="@color/primary_light"
+                                        app:trackColor="@color/primary_container"
+                                        app:trackCornerRadius="4dp"
+                                        app:trackThickness="6dp"
+                                        tools:progress="97" />
+                                </LinearLayout>
+                            </com.google.android.material.card.MaterialCardView>
+                            6.2 L'écran : res/layout/activity_modele.xml
+                            Une carte d'en-tête (algorithme et date), une grille 2 × 2 de tuiles, puis une carte sur les données.
+                            Par-dessus : le chargement et l'erreur, comme dans MiniShop.
+                            <?xml version="1.0" encoding="utf-8"?>
+                            <androidx.coordinatorlayout.widget.CoordinatorLayout
+                                xmlns:android="http://schemas.android.com/apk/res/android"
+                                xmlns:app="http://schemas.android.com/apk/res-auto"
+                                xmlns:tools="http://schemas.android.com/tools"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="@color/background"
+                                android:fitsSystemWindows="true"
+                                tools:context=".ui.ModeleActivity">
+                                <com.google.android.material.appbar.AppBarLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:fitsSystemWindows="true"
+                                    app:elevation="0dp">
+                                    <com.google.android.material.appbar.MaterialToolbar
+                                        android:id="@+id/toolbar"
+                                        style="@style/Widget.SpamGuard.Toolbar"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="?attr/actionBarSize"
+                                        app:navigationIcon="@drawable/ic_arrow_back"
+                                        app:title="@string/titre_modele" />
+                                </com.google.android.material.appbar.AppBarLayout>
+                                <androidx.core.widget.NestedScrollView
+                                    android:id="@+id/contenu"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:visibility="invisible"
+                                    app:layout_behavior="@string/appbar_scrolling_view_behavior"
+                                    tools:visibility="visible">
+                                    <LinearLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:orientation="vertical"
+                                        android:padding="10dp">
+                                        <!-- ===== En-tête : algorithme ===== -->
+                                        <com.google.android.material.card.MaterialCardView
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content"
+                                            android:layout_margin="6dp"
+                                            app:cardBackgroundColor="@color/primary"
+                                            app:cardCornerRadius="22dp"
+                                            app:cardElevation="0dp">
+                                            <LinearLayout
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content"
+                                                android:gravity="center_vertical"
+                                                android:orientation="horizontal"
+                                                android:padding="20dp">
+                                                <ImageView
+                                                    android:layout_width="56dp"
+                                                    android:layout_height="56dp"
+                                                    android:background="@drawable/bg_circle"
+                                                    android:backgroundTint="@color/on_primary_20"
+                                                    android:contentDescription="@null"
+                                                    android:padding="14dp"
+                                                    android:src="@drawable/ic_insights"
+                                                    app:tint="@color/on_primary" />
+                                                <LinearLayout
+                                                    android:layout_width="0dp"
+                                                    android:layout_height="wrap_content"
+                                                    android:layout_marginStart="16dp"
+                                                    android:layout_weight="1"
+                                                    android:orientation="vertical">
+                                                    <TextView
+                                                        android:id="@+id/tvAlgorithme"
+                                                        android:layout_width="wrap_content"
+                                                        android:layout_height="wrap_content"
+                                                        android:textColor="@color/on_primary"
+                                                        android:textSize="20sp"
+                                                        android:textStyle="bold"
+                                                        tools:text="Régression logistique" />
+                                                    <TextView
+                                                        android:id="@+id/tvDate"
+                                                        android:layout_width="wrap_content"
+                                                        android:layout_height="wrap_content"
+                                                        android:layout_marginTop="4dp"
+                                                        android:alpha="0.85"
+                                                        android:drawablePadding="6dp"
+                                                        android:gravity="center_vertical"
+                                                        android:textColor="@color/on_primary"
+                                                        android:textSize="13sp"
+                                                        app:drawableStartCompat="@drawable/ic_calendar"
+                                                        app:drawableTint="@color/on_primary"
+                                                        tools:text="Entraîné le 2026-11-12 10:30" />
+                                                </LinearLayout>
+                                            </LinearLayout>
+                                        </com.google.android.material.card.MaterialCardView>
+                                        <!-- ===== Grille de métriques ===== -->
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:layout_marginStart="10dp"
+                                            android:layout_marginTop="18dp"
+                                            android:layout_marginBottom="4dp"
+                                            android:text="@string/section_performances"
+                                            android:textAppearance="@style/TextAppearance.SpamGuard.Section" />
+                                        <LinearLayout
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content"
+                                            android:orientation="horizontal">
+                                            <include
+                                                android:id="@+id/tuileExactitude"
+                                                layout="@layout/tuile_metrique"
+                                                android:layout_width="0dp"
+                                                android:layout_height="wrap_content"
+                                                android:layout_weight="1" />
+                                            <include
+                                                android:id="@+id/tuilePrecision"
+                                                layout="@layout/tuile_metrique"
+                                                android:layout_width="0dp"
+                                                android:layout_height="wrap_content"
+                                                android:layout_weight="1" />
+                                        </LinearLayout>
+                                        <LinearLayout
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content"
+                                            android:orientation="horizontal">
+                                            <include
+                                                android:id="@+id/tuileRappel"
+                                                layout="@layout/tuile_metrique"
+                                                android:layout_width="0dp"
+                                                android:layout_height="wrap_content"
+                                                android:layout_weight="1" />
+                                            <include
+                                                android:id="@+id/tuileF1"
+                                                layout="@layout/tuile_metrique"
+                                                android:layout_width="0dp"
+                                                android:layout_height="wrap_content"
+                                                android:layout_weight="1" />
+                                        </LinearLayout>
+                                        <!-- ===== Données ===== -->
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:layout_marginStart="10dp"
+                                            android:layout_marginTop="18dp"
+                                            android:layout_marginBottom="4dp"
+                                            android:text="@string/section_donnees"
+                                            android:textAppearance="@style/TextAppearance.SpamGuard.Section" />
+                                        <com.google.android.material.card.MaterialCardView
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content"
+                                            android:layout_margin="6dp"
+                                            app:cardBackgroundColor="@color/surface"
+                                            app:cardCornerRadius="18dp"
+                                            app:cardElevation="1dp">
+                                            <LinearLayout
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content"
+                                                android:orientation="vertical"
+                                                android:padding="18dp">
+                                                <TextView
+                                                    android:id="@+id/tvNbEntrainement"
+                                                    android:layout_width="wrap_content"
+                                                    android:layout_height="wrap_content"
+                                                    android:drawablePadding="10dp"
+                                                    android:gravity="center_vertical"
+                                                    android:textColor="@color/text_primary"
+                                                    android:textSize="15sp"
+                                                    app:drawableStartCompat="@drawable/ic_dataset"
+                                                    app:drawableTint="@color/primary"
+                                                    tools:text="4459 messages d’entraînement" />
+                                                <TextView
+                                                    android:id="@+id/tvNbTest"
+                                                    android:layout_width="wrap_content"
+                                                    android:layout_height="wrap_content"
+                                                    android:layout_marginTop="12dp"
+                                                    android:drawablePadding="10dp"
+                                                    android:gravity="center_vertical"
+                                                    android:textColor="@color/text_primary"
+                                                    android:textSize="15sp"
+                                                    app:drawableStartCompat="@drawable/ic_check_circle"
+                                                    app:drawableTint="@color/primary"
+                                                    tools:text="1115 messages de test" />
+                                                <com.google.android.material.divider.MaterialDivider
+                                                    android:layout_width="match_parent"
+                                                    android:layout_height="wrap_content"
+                                                    android:layout_marginVertical="16dp"
+                                                    app:dividerColor="@color/outline" />
+                                                <TextView
+                                                    android:layout_width="match_parent"
+                                                    android:layout_height="wrap_content"
+                                                    android:lineSpacingMultiplier="1.2"
+                                                    android:text="@string/source_dataset"
+                                                    android:textColor="@color/text_secondary"
+                                                    android:textSize="13sp" />
+                                            </LinearLayout>
+                                        </com.google.android.material.card.MaterialCardView>
+                                    </LinearLayout>
+                                </androidx.core.widget.NestedScrollView>
+                                <!-- Chargement -->
+                                <com.google.android.material.progressindicator.CircularProgressIndicator
+                                    android:id="@+id/progress"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center"
+                                    android:indeterminate="true"
+                                    app:indicatorColor="@color/primary" />
+                                <!-- Erreur -->
+                                <LinearLayout
+                                    android:id="@+id/layoutErreur"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:gravity="center"
+                                    android:orientation="vertical"
+                                    android:padding="40dp"
+                                    android:visibility="gone">
+                                    <TextView
+                                        android:id="@+id/tvErreur"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:gravity="center"
+                                        android:textColor="@color/text_secondary"
+                                        android:textSize="15sp"
+                                        tools:text="Serveur injoignable." />
+                                    <com.google.android.material.button.MaterialButton
+                                        android:id="@+id/btnReessayer"
+                                        style="@style/Widget.Material3.Button.TonalButton"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="16dp"
+                                        android:text="@string/reessayer"
+                                        android:textAllCaps="false" />
+                                </LinearLayout>
+                            </androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+
+

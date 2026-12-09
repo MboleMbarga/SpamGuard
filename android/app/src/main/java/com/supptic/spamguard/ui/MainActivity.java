@@ -45,7 +45,7 @@ public class MainActivity extends AppCompatActivity {
         progress = findViewById(R.id.progress);
         cardResultat = findViewById(R.id.cardResultat);
 
-        // Menu de la barre (entrées ajoutées aux étapes 5 et 6)
+        // Menu de la barre (étape 6 - Étudiant B uniquement)
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
         toolbar.setOnMenuItemClickListener(item -> {
             int id = item.getItemId();
